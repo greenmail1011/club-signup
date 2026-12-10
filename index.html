@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>課後社團報名｜未來斑馬 AI 創新學苑</title>
+<meta name="description" content="未來斑馬 AI 創新學苑課後社團線上報名。">
+<style>
+:root{--bg:#F3F8FC;--panel:#fff;--sky:#DDF1F8;--text:#10233B;--muted:#4A5D74;--line:#0A7A9A;--soft:#A9DCEB;--border:#CFE3EE;--cta:#FFC928;--hot:#C2410C;--ok:#15803D;--err:#B42318;
+--f:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--f);padding:0 16px 40px}
+.wrap{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.top{margin:0 -16px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.top div{max-width:680px;margin:0 auto;font-weight:900;letter-spacing:.04em;font-size:15px;color:var(--line)}
+.hero{margin-top:18px;padding:22px 18px;border-radius:16px;background:linear-gradient(135deg,#0b3a52,#0A7A9A);color:#fff}
+.hero small{opacity:.85;font-weight:700;letter-spacing:.08em}
+.hero h1{margin:4px 0 8px;font-size:clamp(22px,6vw,30px);line-height:1.3}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.card h2{margin:0;font-size:18px;display:flex;align-items:center;gap:10px}
+.card h2 i{font-style:normal;width:28px;height:28px;border-radius:8px;background:var(--line);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.info dt{color:var(--muted);font-weight:700}.info dd{margin:0;font-weight:700}
+.price{color:var(--hot);font-size:22px}
+.note{font-size:14px;color:var(--muted)}
+label.f{display:flex;flex-direction:column;gap:6px;font-weight:700}
+label.f .req{color:var(--hot)}
+input[type=text],input[type=tel]{font:inherit;padding:12px 14px;border:2px solid var(--border);border-radius:10px;background:#fff;width:100%}
+input:focus{outline:none;border-color:var(--line)}
+.f.bad input,.grp.bad{border-color:var(--err)}
+.msg{color:var(--err);font-size:14px;font-weight:400;min-height:0}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;padding:13px 14px;border:2px solid var(--border);border-radius:12px;cursor:pointer;font-weight:700;min-height:52px}
+.opt input{width:20px;height:20px;accent-color:var(--line);flex:none}
+.opt:has(input:checked){border-color:var(--line);background:#EAF4FA}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grp{border:2px solid transparent;border-radius:12px;padding:2px}
+.line-box{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font:900 17px var(--f);letter-spacing:.08em;border:2px solid transparent;cursor:pointer;text-decoration:none}
+.btn-line{background:#06C755;color:#fff}
+.btn-go{background:var(--cta);border-color:#E5AE00;color:var(--text);width:100%}
+.btn-go:disabled{background:#E3E8EE;border-color:#CDD5DE;color:#7C8A9A;cursor:wait}
+.done{text-align:center;padding:30px 18px;border:2px solid var(--ok);background:#EEF8F1;border-radius:16px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.done h2{margin:0;color:var(--ok);font-size:24px}
+.demo{background:#FFF4CC;border:1px solid #E5AE00;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700}
+.hp{position:absolute;left:-9999px;opacity:0}
+footer{text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="top"><div>未來斑馬 AI 創新學苑｜課後社團報名</div></div>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ═══════ 各校設定（新增學校／學期＝複製一段）═══════
+   action：Google 表單的 formResponse 網址（把 viewform 換成 formResponse）
+   entry ：表單每一題的 entry.<題目ID>（用「預先填入連結」或 FB_PUBLIC_LOAD_DATA_ 取得）
+   action 留空＝預覽模式（不送出）                                           */
+const SCHOOLS = {
+  "xs-115d": {
+    school: "香山國小", term: "115學年第二學期", club: "AI 足球無人機課後社團",
+    intro: "無人機足球結合程式、團隊合作與戰術思考，由未來斑馬專業師資帶領。",
+    day: "每週四", count: 14, start: "2027/3/11", time: "15:50–17:30", fee: 5330,
+    feeNote: "課程費 $3,930＋電池租用維護費 $1,400（$100×14堂），並贈送無人機一台；不另收場租",
+    phone: "(03)540-3463",
+    line: "https://line.me/ti/g/sze96BQdwv",
+    minOpen: 6,
+    /* 115下 的新表單建好後，把 action 與 entry 換成新的（目前為 115上 表單，僅供格式測試） */
+    action: "https://docs.google.com/forms/d/e/1FAIpQLSdFLvzazcty3xdRiTD1n6xH81-BzSLjQDY01i9DIHrfO7-Law/formResponse",
+    entry: { name:"entry.704703854", gender:"entry.143842844", cls:"entry.301826736",
+             parent:"entry.1326329807", phone:"entry.1644976485", pickup:"entry.246062298", line:"entry.306632751" },
+    pickups: ["1.家長接走(下課時，還請家長親自準時接回)","2.走路回家","3.去安親班"],
+    lineOk: "我已加入",
+    demo: true
+  }
+};
+
+const q = new URLSearchParams(location.search);
+const key = q.get("s") || Object.keys(SCHOOLS)[0];
+const C = SCHOOLS[key];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(){
+  if(!C){ $("#app").innerHTML = '<div class="card">找不到這個報名頁，請向老師確認連結。</div>'; return; }
+  document.title = C.school + "｜" + C.club + " 報名";
+  const per = (C.fee / C.count).toFixed(0);
+  $("#app").innerHTML = `
+  <section class="hero">
+    <small>${esc(C.term)}｜${esc(C.school)}</small>
+    <h1>${esc(C.club)}</h1>
+    <div>${esc(C.intro)}</div>
+    <div class="chips"><span>${esc(C.day)}</span><span>${esc(C.time)}</span><span>共 ${C.count} 堂</span><span>$${C.fee.toLocaleString()}</span></div>
+  </section>
+  ${C.demo || !C.action ? '<div class="demo">測試版：目前尚未連到正式表單，送出不會產生報名資料。</div>' : ''}
+  <section class="card">
+    <h2><i>1</i>課程資訊</h2>
+    <dl class="info">
+      <dt>上課日</dt><dd>${esc(C.day)}（${esc(C.start)} 開課）</dd>
+      <dt>時間</dt><dd>${esc(C.time)}</dd>
+      <dt>堂數</dt><dd>${C.count} 堂</dd>
+      <dt>費用</dt><dd><span class="price">$${C.fee.toLocaleString()}</span>　<span class="note">約 $${per}／堂</span></dd>
+    </dl>
+    <div class="note">${esc(C.feeNote)}。最低開班人數 ${C.minOpen} 人，未達時全額退費。</div>
+  </section>
+  <form id="f" class="stack" novalidate>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off">
+    <section class="card">
+      <h2><i>2</i>學員資料</h2>
+      <label class="f" data-k="name">學員姓名 <span class="req">*</span><input type="text" id="name" autocomplete="off"><span class="msg"></span></label>
+      <div class="grp" id="gender" data-k="gender"><div class="note" style="margin-bottom:6px;font-weight:700;color:var(--text)">性別 <span class="req" style="color:var(--hot)">*</span></div>
+        <div class="row2"><label class="opt"><input type="radio" name="gender" value="男">男</label><label class="opt"><input type="radio" name="gender" value="女">女</label></div>
+        <span class="msg"></span></div>
+      <label class="f" data-k="cls">學生班級 <span class="req">*</span><input type="text" id="cls" placeholder="例：三年二班" autocomplete="off"><span class="msg"></span></label>
+    </section>
+    <section class="card">
+      <h2><i>3</i>家長資料</h2>
+      <label class="f" data-k="parent">家長姓名 <span class="req">*</span><input type="text" id="parent" autocomplete="name"><span class="msg"></span></label>
+      <label class="f" data-k="phone">聯絡電話 <span class="req">*</span><input type="tel" id="phone" inputmode="tel" placeholder="0912-345-678" autocomplete="tel"><span class="msg"></span></label>
+      <div class="grp" id="pickup" data-k="pickup"><div style="margin-bottom:6px;font-weight:700">放學後接送方式 <span style="color:var(--hot)">*</span></div>
+        <div class="opts">${C.pickups.map(p=>`<label class="opt"><input type="radio" name="pickup" value="${esc(p)}">${esc(p)}</label>`).join("")}</div>
+        <span class="msg"></span></div>
+    </section>
+    <section class="card">
+      <h2><i>4</i>加入 LINE 群組</h2>
+      <div class="note">社團公告與聯繫都在群組，請先加入再送出。</div>
+      <div class="line-box"><a class="btn btn-line" href="${esc(C.line)}" target="_blank" rel="noopener">開啟 LINE 群組</a></div>
+      <div class="grp" id="line" data-k="line"><label class="opt"><input type="checkbox" id="lineok">${esc(C.lineOk)}</label><span class="msg"></span></div>
+    </section>
+    <button class="btn btn-go" id="go" type="submit">送出報名</button>
+    <div class="note" style="text-align:center">報名諮詢：${esc(C.phone)}　資料僅用於本社團報名與聯繫。</div>
+  </form>
+  <footer>未來斑馬 AI 創新學苑 FUTURE ZEBRA</footer>`;
+  $("#f").addEventListener("submit", submit);
+}
+
+function bad(k, m){ const el = document.querySelector(`[data-k="${k}"]`); el.classList.add("bad"); el.querySelector(".msg").textContent = m; }
+function clear(){ document.querySelectorAll(".bad").forEach(e=>e.classList.remove("bad")); document.querySelectorAll(".msg").forEach(e=>e.textContent=""); }
+function val(){
+  clear(); let first = null; const v = {};
+  const t = (k,id,m)=>{ v[k]=$("#"+id).value.trim(); if(!v[k]){ bad(k,m); first = first||k; } };
+  t("name","name","請填學員姓名"); t("cls","cls","請填班級"); t("parent","parent","請填家長姓名"); t("phone","phone","請填聯絡電話");
+  if(v.phone && !/^[0-9\-\s()+]{8,15}$/.test(v.phone)){ bad("phone","電話格式不太對"); first = first||"phone"; }
+  const g = document.querySelector('input[name=gender]:checked'); v.gender = g ? g.value : ""; if(!g){ bad("gender","請選擇性別"); first = first||"gender"; }
+  const p = document.querySelector('input[name=pickup]:checked'); v.pickup = p ? p.value : ""; if(!p){ bad("pickup","請選擇接送方式"); first = first||"pickup"; }
+  if(!$("#lineok").checked){ bad("line","請先加入 LINE 群組並勾選"); first = first||"line"; }
+  if(first){ document.querySelector(`[data-k="${first}"]`).scrollIntoView({behavior:"smooth",block:"center"}); return null; }
+  return v;
+}
+async function submit(e){
+  e.preventDefault();
+  if(document.querySelector(".hp").value) return;
+  const v = val(); if(!v) return;
+  const btn = $("#go"); btn.disabled = true; btn.textContent = "送出中…";
+  const body = new URLSearchParams();
+  const E = C.entry;
+  body.append(E.name, v.name); body.append(E.gender, v.gender); body.append(E.cls, v.cls);
+  body.append(E.parent, v.parent); body.append(E.phone, v.phone); body.append(E.pickup, v.pickup); body.append(E.line, C.lineOk);
+  try{
+    if(C.action && !C.demo){ await fetch(C.action, { method:"POST", mode:"no-cors", body }); }
+    else { await new Promise(r=>setTimeout(r,600)); }
+    $("#app").innerHTML = `<div class="done" style="margin-top:20px"><h2>報名完成</h2><div><b>${esc(v.name)}</b> 同學（${esc(v.cls)}）已報名<br>${esc(C.club)}</div>
+      <div class="note">老師會再以 LINE 群組或電話通知開課與繳費方式。${C.demo?"<br>（測試版：此筆未送出）":""}</div></div>`;
+    window.scrollTo({top:0,behavior:"smooth"});
+  }catch(err){
+    btn.disabled = false; btn.textContent = "送出報名";
+    alert("送出失敗，請檢查網路後再試，或來電 " + C.phone);
+  }
+}
+render();
+</script>
+</body>
+</html>
