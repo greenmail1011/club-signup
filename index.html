@@ -77,15 +77,15 @@ const SCHOOLS = {
     ],
     giftNote: "贈送的無人機本身附兩顆鋰電池（每顆續航約 5～8 分鐘）。課堂上由老師先充好租借的電池，讓課程順利進行；贈送的無人機讓孩子帶回家練習。",
     phone: "(03)540-3463",
-    line: "https://line.me/ti/g/sze96BQdwv",
+    line: "https://line.me/ti/g/s5Ck8tuVGR",
     minOpen: 6,
-    /* 115下 的新表單建好後，把 action 與 entry 換成新的（目前為 115上 表單，僅供格式測試） */
-    action: "https://docs.google.com/forms/d/e/1FAIpQLSdFLvzazcty3xdRiTD1n6xH81-BzSLjQDY01i9DIHrfO7-Law/formResponse",
+    /* 已接上 115下 正式表單（回覆會進該表單的回覆試算表） */
+    action: "https://docs.google.com/forms/d/e/1FAIpQLSclnD_tOjoUKkWARGJ8dk1F4iViwue8MTGVr0ogKT2_uxYsdg/formResponse",
     entry: { name:"entry.704703854", gender:"entry.143842844", cls:"entry.301826736",
              parent:"entry.1326329807", phone:"entry.1644976485", pickup:"entry.246062298", line:"entry.306632751" },
     pickups: ["1.家長接走(下課時，還請家長親自準時接回)","2.走路回家","3.去安親班"],
     lineOk: "我已加入",
-    demo: true
+    demo: false
   }
 };
 
@@ -181,7 +181,8 @@ async function submit(e){
     if(C.action && !C.demo){ await fetch(C.action, { method:"POST", mode:"no-cors", body }); }
     else { await new Promise(r=>setTimeout(r,600)); }
     $("#app").innerHTML = `<div class="done" style="margin-top:20px"><h2>報名完成</h2><div><b>${esc(v.name)}</b> 同學（${esc(v.cls)}）已報名<br>${esc(C.club)}</div>
-      <div class="note">老師會再以 LINE 群組或電話通知開課與繳費方式。${C.demo?"<br>（測試版：此筆未送出）":""}</div></div>`;
+      <div class="note">老師會再以 LINE 群組或電話通知開課與繳費方式。${C.demo?"<br>（測試版：此筆未送出）":""}</div>
+      <a class="btn btn-line" href="${esc(C.line)}" target="_blank" rel="noopener" style="margin-top:6px">加入 LINE 群組</a></div>`;
     window.scrollTo({top:0,behavior:"smooth"});
   }catch(err){
     btn.disabled = false; btn.textContent = "送出報名";
