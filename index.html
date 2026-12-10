@@ -43,6 +43,11 @@ input:focus{outline:none;border-color:var(--line)}
 .btn-line{background:#06C755;color:#fff}
 .btn-go{background:var(--cta);border-color:#E5AE00;color:var(--text);width:100%}
 .btn-go:disabled{background:#E3E8EE;border-color:#CDD5DE;color:#7C8A9A;cursor:wait}
+.parts{display:flex;flex-direction:column}
+.part{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--border)}
+.part.tot{border-bottom:0;border-top:2px solid var(--line-soft);font-size:17px}
+.pamt{font-weight:900;white-space:nowrap;font-size:18px}.part.tot .pamt{color:var(--hot);font-size:22px}
+.gift-note{background:#FFF8DD;border:1px solid #E5AE00;border-radius:10px;padding:10px 12px;font-size:14.5px;font-weight:700}
 .done{text-align:center;padding:30px 18px;border:2px solid var(--ok);background:#EEF8F1;border-radius:16px;display:flex;flex-direction:column;gap:10px;align-items:center}
 .done h2{margin:0;color:var(--ok);font-size:24px}
 .demo{background:#FFF4CC;border:1px solid #E5AE00;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700}
@@ -65,7 +70,12 @@ const SCHOOLS = {
     intro: "零基礎也能安全學習無人機：循序漸進的飛行訓練與團隊合作，培養判斷力、觀察力與問題解決能力，並入門足球無人機規則與戰術，優秀者有機會代表學校參賽、為校爭光。",
     gift: "為鼓勵孩子平常在家也能練習，贈送價值千元的無人機！",
     day: "每週四", count: 14, start: "2027/3/11", time: "15:50–17:30", fee: 5330,
-    feeNote: "課程費 $3,930＋電池租用維護費 $1,400（$100×14堂），並贈送無人機一台；不另收場租",
+    feeNote: "不另收場租",
+    parts: [
+      { name: "課程費", amt: 3930, desc: "專業師資授課、循序漸進的飛行訓練與團隊活動" },
+      { name: "電池耗損及設備維護費", amt: 1400, desc: "每堂 $100 × 14 堂。含鋰電池組租用及循環耗損、馬達、飛槳及傳動耗材維護、機體損傷檢修" }
+    ],
+    giftNote: "贈送的無人機本身附兩顆鋰電池（每顆續航約 5～8 分鐘）。課堂上由老師先充好租借的電池，讓課程順利進行；贈送的無人機讓孩子帶回家練習。",
     phone: "(03)540-3463",
     line: "https://line.me/ti/g/sze96BQdwv",
     minOpen: 6,
@@ -108,6 +118,12 @@ function render(){
     </dl>
     <div class="note">${esc(C.feeNote)}。最低開班人數 ${C.minOpen} 人，未達時全額退費。</div>
   </section>
+  ${C.parts?`<section class="card">
+    <h2><i>＄</i>費用怎麼算（透明公開）</h2>
+    <div class="parts">${C.parts.map(p=>`<div class="part"><div><b>${esc(p.name)}</b><div class="note">${esc(p.desc)}</div></div><div class="pamt">$${p.amt.toLocaleString()}</div></div>`).join("")}
+      <div class="part tot"><b>合計</b><div class="pamt">$${C.fee.toLocaleString()}</div></div></div>
+    <div class="gift-note">🎁 ${esc(C.giftNote)}</div>
+  </section>`:''}
   <form id="f" class="stack" novalidate>
     <input class="hp" name="website" tabindex="-1" autocomplete="off">
     <section class="card">
