@@ -62,7 +62,8 @@ footer{text-align:center;color:var(--muted);font-size:13px}
 const SCHOOLS = {
   "xs-115d": {
     school: "香山國小", term: "115學年第二學期", club: "AI 足球無人機課後社團",
-    intro: "無人機足球結合程式、團隊合作與戰術思考，由未來斑馬專業師資帶領。",
+    intro: "零基礎也能安全學習無人機：循序漸進的飛行訓練與團隊合作，培養判斷力、觀察力與問題解決能力，並入門足球無人機規則與戰術，優秀者有機會代表學校參賽、為校爭光。",
+    gift: "為鼓勵孩子平常在家也能練習，贈送價值千元的無人機！",
     day: "每週四", count: 14, start: "2027/3/11", time: "15:50–17:30", fee: 5330,
     feeNote: "課程費 $3,930＋電池租用維護費 $1,400（$100×14堂），並贈送無人機一台；不另收場租",
     phone: "(03)540-3463",
@@ -93,6 +94,7 @@ function render(){
     <small>${esc(C.term)}｜${esc(C.school)}</small>
     <h1>${esc(C.club)}</h1>
     <div>${esc(C.intro)}</div>
+    ${C.gift?`<div style="margin-top:10px;background:#fff;color:#d11;font-weight:900;border-radius:10px;padding:8px 12px">${esc(C.gift)}</div>`:''}
     <div class="chips"><span>${esc(C.day)}</span><span>${esc(C.time)}</span><span>共 ${C.count} 堂</span><span>$${C.fee.toLocaleString()}</span></div>
   </section>
   ${C.demo || !C.action ? '<div class="demo">測試版：目前尚未連到正式表單，送出不會產生報名資料。</div>' : ''}
