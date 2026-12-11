@@ -114,7 +114,7 @@ function render(){
       <dt>上課日</dt><dd>${esc(C.day)}（${esc(C.start)} 開課）</dd>
       <dt>時間</dt><dd>${esc(C.time)}</dd>
       <dt>堂數</dt><dd>${C.count} 堂</dd>
-      <dt>費用</dt><dd><span class="price">$${C.fee.toLocaleString()}</span>　<span class="note">約 $${per}／堂</span></dd>
+      <dt>費用</dt><dd><span class="price">$${C.fee.toLocaleString()}</span></dd>
     </dl>
     <div class="note">${esc(C.feeNote)}。最低開班人數 ${C.minOpen} 人，未達時全額退費。</div>
   </section>
