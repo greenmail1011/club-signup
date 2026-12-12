@@ -70,7 +70,7 @@ const SCHOOLS = {
     intro: "零基礎也能安全學習無人機：循序漸進的飛行訓練與團隊合作，培養判斷力、觀察力與問題解決能力，並入門足球無人機規則與戰術，優秀者有機會代表學校參賽、為校爭光。",
     gift: "為鼓勵孩子平常在家也能練習，贈送價值千元的無人機！",
     day: "每週四", count: 14, start: "2027/3/11", time: "15:50–17:30", fee: 4900,
-    feeNote: "不另收場租",
+    feeNote: "",
     parts: [
       { name: "課程費", amt: 3500, desc: "專業師資授課、循序漸進的飛行訓練與團隊活動" },
       { name: "電池耗損及設備維護費", amt: 1400, desc: "每堂 $100 × 14 堂。含鋰電池組租用及循環耗損、馬達、飛槳及傳動耗材維護、機體損傷檢修" }
@@ -116,10 +116,10 @@ function render(){
       <dt>堂數</dt><dd>${C.count} 堂</dd>
       <dt>費用</dt><dd><span class="price">$${C.fee.toLocaleString()}</span></dd>
     </dl>
-    <div class="note">${esc(C.feeNote)}。最低開班人數 ${C.minOpen} 人，未達時全額退費。</div>
+    <div class="note">${C.feeNote ? esc(C.feeNote) + "。" : ""}最低開班人數 ${C.minOpen} 人，未達時全額退費。</div>
   </section>
   ${C.parts?`<section class="card">
-    <h2><i>＄</i>費用怎麼算（透明公開）</h2>
+    <h2><i>＄</i>社團費用</h2>
     <div class="parts">${C.parts.map(p=>`<div class="part"><div><b>${esc(p.name)}</b><div class="note">${esc(p.desc)}</div></div><div class="pamt">$${p.amt.toLocaleString()}</div></div>`).join("")}
       <div class="part tot"><b>合計</b><div class="pamt">$${C.fee.toLocaleString()}</div></div></div>
     <div class="gift-note">🎁 ${esc(C.giftNote)}</div>
