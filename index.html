@@ -82,6 +82,7 @@ const SCHOOLS = {
     phone: "(03)540-3463",
     line: "https://line.me/ti/g/s5Ck8tuVGR",
     minOpen: 6,
+    video: "4ndio8t8Lrg", dm: "xs-115d-dm.jpg",
     /* 已接上 115下 正式表單（回覆會進該表單的回覆試算表） */
     action: "https://docs.google.com/forms/d/e/1FAIpQLSclnD_tOjoUKkWARGJ8dk1F4iViwue8MTGVr0ogKT2_uxYsdg/formResponse",
     entry: { name:"entry.704703854", gender:"entry.143842844", cls:"entry.301826736",
@@ -110,6 +111,11 @@ function render(){
     ${C.gift?`<div style="margin-top:10px;background:#fff;color:#d11;font-weight:900;border-radius:10px;padding:8px 12px">${esc(C.gift)}</div>`:''}
     <div class="chips"><span>${esc(C.day)}</span><span>${esc(C.time)}</span><span>共 ${C.count} 堂</span><span>$${C.fee.toLocaleString()}</span></div>
   </section>
+  ${C.video||C.dm?`<section class="card">
+    <h2><i>▶</i>無人機足球國際趨勢</h2>
+    ${C.video?`<div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/${esc(C.video)}" title="無人機足球國際趨勢" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:''}
+    ${C.dm?`<a href="${esc(C.dm)}" target="_blank" rel="noopener"><img src="${esc(C.dm)}" alt="${esc(C.club)} 推廣 DM" style="display:block;width:100%;height:auto;border-radius:12px;margin-top:12px" loading="lazy"></a>`:''}
+  </section>`:''}
   ${C.demo || !C.action ? '<div class="demo">測試版：目前尚未連到正式表單，送出不會產生報名資料。</div>' : ''}
   <section class="card">
     <h2><i>1</i>課程資訊</h2>
