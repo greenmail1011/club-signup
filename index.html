@@ -125,7 +125,7 @@ function render(){
       <dt>堂數</dt><dd>${C.count} 堂</dd>
       <dt>費用</dt><dd><span class="price">$${C.fee.toLocaleString()}</span></dd>
     </dl>
-    <div class="note">${C.feeNote ? esc(C.feeNote) + "。" : ""}最低開班人數 ${C.minOpen} 人，未達時全額退費。</div>
+    ${C.feeNote ? `<div class="note">${esc(C.feeNote)}。</div>` : ""}
   </section>
   ${C.parts?`<section class="card">
     <h2><i>＄</i>社團費用</h2>
