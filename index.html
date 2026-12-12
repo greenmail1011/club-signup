@@ -26,7 +26,10 @@ body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--f);pad
 .info dt{color:var(--muted);font-weight:700}.info dd{margin:0;font-weight:700}
 .price{color:var(--hot);font-size:22px}
 .note{font-size:14px;color:var(--muted)}
-label.f{display:flex;flex-direction:column;gap:6px;font-weight:700}
+label.f{display:block;font-weight:700}
+label.f>input{display:block;margin-top:6px}
+label.f>.msg{display:block;margin-top:6px}
+label.f>.msg:empty{display:none}
 label.f .req{color:var(--hot)}
 input[type=text],input[type=tel]{font:inherit;padding:12px 14px;border:2px solid var(--border);border-radius:10px;background:#fff;width:100%}
 input:focus{outline:none;border-color:var(--line)}
