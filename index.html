@@ -150,12 +150,6 @@ function render(){
         <div class="opts">${C.pickups.map(p=>`<label class="opt"><input type="radio" name="pickup" value="${esc(p)}">${esc(p)}</label>`).join("")}</div>
         <span class="msg"></span></div>
     </section>
-    <section class="card">
-      <h2><i>4</i>加入 LINE 群組</h2>
-      <div class="note">社團公告與聯繫都在群組，請先加入再送出。</div>
-      <div class="line-box"><a class="btn btn-line" href="${esc(C.line)}" target="_blank" rel="noopener">開啟 LINE 群組</a></div>
-      <div class="grp" id="line" data-k="line"><label class="opt"><input type="checkbox" id="lineok">${esc(C.lineOk)}</label><span class="msg"></span></div>
-    </section>
     <button class="btn btn-go" id="go" type="submit">送出報名</button>
     <div class="note" style="text-align:center">報名諮詢：${esc(C.phone)}　資料僅用於本社團報名與聯繫。</div>
   </form>
@@ -172,7 +166,6 @@ function val(){
   if(v.phone && !/^[0-9\-\s()+]{8,15}$/.test(v.phone)){ bad("phone","電話格式不太對"); first = first||"phone"; }
   const g = document.querySelector('input[name=gender]:checked'); v.gender = g ? g.value : ""; if(!g){ bad("gender","請選擇性別"); first = first||"gender"; }
   const p = document.querySelector('input[name=pickup]:checked'); v.pickup = p ? p.value : ""; if(!p){ bad("pickup","請選擇接送方式"); first = first||"pickup"; }
-  if(!$("#lineok").checked){ bad("line","請先加入 LINE 群組並勾選"); first = first||"line"; }
   if(first){ document.querySelector(`[data-k="${first}"]`).scrollIntoView({behavior:"smooth",block:"center"}); return null; }
   return v;
 }
@@ -184,13 +177,12 @@ async function submit(e){
   const body = new URLSearchParams();
   const E = C.entry;
   body.append(E.name, v.name); body.append(E.gender, v.gender); body.append(E.cls, v.cls);
-  body.append(E.parent, v.parent); body.append(E.phone, v.phone.replace(/[\s\-()]/g, "")); body.append(E.pickup, v.pickup); body.append(E.line, C.lineOk);
-  try{
+  body.append(E.parent, v.parent); body.append(E.phone, v.phone.replace(/[\s\-()]/g, "")); body.append(E.pickup, v.pickup);  try{
     if(C.action && !C.demo){ await fetch(C.action, { method:"POST", mode:"no-cors", body }); }
     else { await new Promise(r=>setTimeout(r,600)); }
     $("#app").innerHTML = `<div class="done" style="margin-top:20px"><h2>報名完成</h2><div><b>${esc(v.name)}</b> 同學（${esc(v.cls)}）已報名<br>${esc(C.club)}</div>
-      <div class="note">老師會再以 LINE 群組或電話通知開課與繳費方式。${C.demo?"<br>（測試版：此筆未送出）":""}</div>
-      <a class="btn btn-line" href="${esc(C.line)}" target="_blank" rel="noopener" style="margin-top:6px">加入 LINE 群組</a></div>`;
+      <div class="note" style="font-weight:700;color:var(--text);margin-top:10px">最後一步：請加入 LINE 群組，開課與繳費通知都在群組公告。${C.demo?"<br>（測試版：此筆未送出）":""}</div>
+      <a class="btn btn-line" href="${esc(C.line)}" target="_blank" rel="noopener" style="margin-top:8px">加入 LINE 群組</a></div>`;
     window.scrollTo({top:0,behavior:"smooth"});
   }catch(err){
     btn.disabled = false; btn.textContent = "送出報名";
