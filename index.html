@@ -76,7 +76,7 @@ const SCHOOLS = {
     feeNote: "",
     parts: [
       { name: "課程費", amt: 3500, desc: "專業師資授課、循序漸進的飛行訓練與團隊活動" },
-      { name: "飛行場地教材、教具費", amt: 1400, desc: "包含實體、虛擬模擬器；人為損壞維修費另計" }
+      { name: "飛行場地教材、教具費", amt: 1400, desc: "包含實體、虛擬模擬器", warn: "（人為損壞維修費另計）" }
     ],
     giftNote: "贈送的無人機本身附兩顆鋰電池（每顆續航約 5～8 分鐘）。課堂上由老師先充好租借的電池，讓課程順利進行；贈送的無人機讓孩子帶回家練習。",
     phone: "(03)540-3463",
@@ -129,7 +129,7 @@ function render(){
   </section>
   ${C.parts?`<section class="card">
     <h2><i>＄</i>社團費用</h2>
-    <div class="parts">${C.parts.map(p=>`<div class="part"><div><b>${esc(p.name)}</b><div class="note">${esc(p.desc)}</div></div><div class="pamt">$${p.amt.toLocaleString()}</div></div>`).join("")}
+    <div class="parts">${C.parts.map(p=>`<div class="part"><div><b>${esc(p.name)}</b><div class="note">${esc(p.desc)}${p.warn?`<span style="color:#d11;font-weight:700">${esc(p.warn)}</span>`:""}</div></div><div class="pamt">$${p.amt.toLocaleString()}</div></div>`).join("")}
       <div class="part tot"><b>合計</b><div class="pamt">$${C.fee.toLocaleString()}</div></div></div>
   </section>`:''}
   <form id="f" class="stack" novalidate>
