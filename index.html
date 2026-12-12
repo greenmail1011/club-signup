@@ -33,6 +33,7 @@ label.f>.msg:empty{display:none}
 label.f .req{color:var(--hot)}
 input[type=text],input[type=tel]{font:inherit;padding:12px 14px;border:2px solid var(--border);border-radius:10px;background:#fff;width:100%}
 input:focus{outline:none;border-color:var(--line)}
+input::placeholder{color:#C3CCD6;opacity:1}
 .f.bad input,.grp.bad{border-color:var(--err)}
 .msg{color:var(--err);font-size:14px;font-weight:400;min-height:0}
 .opts{display:grid;gap:10px}
@@ -140,7 +141,7 @@ function render(){
       <div class="grp" id="gender" data-k="gender"><div class="note" style="margin-bottom:6px;font-weight:700;color:var(--text)">性別 <span class="req" style="color:var(--hot)">*</span></div>
         <div class="row2"><label class="opt"><input type="radio" name="gender" value="男">男</label><label class="opt"><input type="radio" name="gender" value="女">女</label></div>
         <span class="msg"></span></div>
-      <label class="f" data-k="cls">學生班級 <span class="req">*</span><input type="text" id="cls" placeholder="例：三年二班" autocomplete="off"><span class="msg"></span></label>
+      <label class="f" data-k="cls">學生班級 <span class="req">*</span><input type="text" id="cls" placeholder="例：四愛" autocomplete="off"><span class="msg"></span></label>
     </section>
     <section class="card">
       <h2><i>3</i>家長資料</h2>
