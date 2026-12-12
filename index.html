@@ -131,7 +131,6 @@ function render(){
     <h2><i>＄</i>社團費用</h2>
     <div class="parts">${C.parts.map(p=>`<div class="part"><div><b>${esc(p.name)}</b><div class="note">${esc(p.desc)}</div></div><div class="pamt">$${p.amt.toLocaleString()}</div></div>`).join("")}
       <div class="part tot"><b>合計</b><div class="pamt">$${C.fee.toLocaleString()}</div></div></div>
-    <div class="gift-note">🎁 ${esc(C.giftNote)}</div>
   </section>`:''}
   <form id="f" class="stack" novalidate>
     <input class="hp" name="website" tabindex="-1" autocomplete="off">
@@ -146,7 +145,7 @@ function render(){
     <section class="card">
       <h2><i>3</i>家長資料</h2>
       <label class="f" data-k="parent">家長姓名 <span class="req">*</span><input type="text" id="parent" autocomplete="name"><span class="msg"></span></label>
-      <label class="f" data-k="phone">聯絡電話 <span class="req">*</span><input type="tel" id="phone" inputmode="tel" placeholder="0912-345-678" autocomplete="tel"><span class="msg"></span></label>
+      <label class="f" data-k="phone">聯絡電話 <span class="req">*</span><input type="tel" id="phone" inputmode="tel" placeholder="0912345678" autocomplete="tel"><span class="msg"></span></label>
       <div class="grp" id="pickup" data-k="pickup"><div style="margin-bottom:6px;font-weight:700">放學後接送方式 <span style="color:var(--hot)">*</span></div>
         <div class="opts">${C.pickups.map(p=>`<label class="opt"><input type="radio" name="pickup" value="${esc(p)}">${esc(p)}</label>`).join("")}</div>
         <span class="msg"></span></div>
@@ -185,7 +184,7 @@ async function submit(e){
   const body = new URLSearchParams();
   const E = C.entry;
   body.append(E.name, v.name); body.append(E.gender, v.gender); body.append(E.cls, v.cls);
-  body.append(E.parent, v.parent); body.append(E.phone, v.phone); body.append(E.pickup, v.pickup); body.append(E.line, C.lineOk);
+  body.append(E.parent, v.parent); body.append(E.phone, v.phone.replace(/[\s\-()]/g, "")); body.append(E.pickup, v.pickup); body.append(E.line, C.lineOk);
   try{
     if(C.action && !C.demo){ await fetch(C.action, { method:"POST", mode:"no-cors", body }); }
     else { await new Promise(r=>setTimeout(r,600)); }
