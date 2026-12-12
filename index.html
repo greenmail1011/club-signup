@@ -124,7 +124,6 @@ function render(){
       <dt>上課日</dt><dd>${esc(C.day)}（${esc(C.start)} 開課）</dd>
       <dt>時間</dt><dd>${esc(C.time)}</dd>
       <dt>堂數</dt><dd>${C.count} 堂</dd>
-      <dt>費用</dt><dd><span class="price">$${C.fee.toLocaleString()}</span></dd>
     </dl>
     ${C.feeNote ? `<div class="note">${esc(C.feeNote)}。</div>` : ""}
   </section>
