@@ -75,6 +75,7 @@ const SCHOOLS = {
     gift: "為鼓勵孩子平常在家也能練習，贈送價值千元的無人機！",
     day: "每週一", count: 12, start: "2027/3/8", time: "15:50–17:20", fee: 4570,
     feeNote: "",
+    certNote: "課程設計融入足球無人機初級認證項目，表現優秀的同學，於社團課後有機會參加認證或競賽。",
     parts: [
       { name: "課程費", amt: 4570, desc: "已包含耗材，並贈送每位學生一台價值千元無人機" }
     ],
@@ -82,6 +83,26 @@ const SCHOOLS = {
     line: "https://line.me/ti/g/8urBtQzcqP",
     video: "4ndio8t8Lrg", dm: "",
     action: "https://docs.google.com/forms/d/e/1FAIpQLSc21LAmQTvtYlDZ-bzG6QBu9xtrHMFZXjHaaTf0NuVIrEySjw/formResponse",
+    entry: { name:"entry.704703854", gender:"entry.143842844", cls:"entry.301826736",
+             parent:"entry.1326329807", phone:"entry.1644976485", pickup:"entry.246062298" },
+    pickups: ["1.家長接走(下課時，還請家長親自準時接回)","2.走路回家","3.去安親班"],
+    demo: false
+  },
+  "zl-115d": {
+    school: "竹蓮國小", term: "115學年第二學期", club: "AI 足球無人機課後社團",
+    intro: "零基礎也能安全學習無人機：循序漸進的飛行訓練與團隊合作，培養判斷力、觀察力與問題解決能力，並入門足球無人機規則與戰術，優秀者有機會代表學校參賽、為校爭光。",
+    gift: "為鼓勵孩子平常在家也能練習，贈送價值千元的無人機！",
+    day: "每週三", count: 15, start: "2027/3/3", time: "12:50–14:30", fee: 5710,
+    feeNote: "招收 3～6 年級，5～21 人",
+    certNote: "課程設計融入足球無人機初級認證項目，表現優秀的同學，於社團課後有機會參加認證或競賽。",
+    parts: [
+      { name: "鐘點費", amt: 4310, desc: "專業師資授課、循序漸進的飛行訓練與團隊活動" },
+      { name: "教材費", amt: 1400, desc: "電池、耗材與機體維護，並贈送每位學生一台價值千元無人機" }
+    ],
+    phone: "(03)540-3463",
+    line: "https://line.me/ti/g/KM3Z576xVW",
+    video: "4ndio8t8Lrg", dm: "",
+    action: "https://docs.google.com/forms/d/e/1FAIpQLScWHjoamJTzzGQE1YmCKOhGHCHihqN_BQB381iHdjxjrUpJFQ/formResponse",
     entry: { name:"entry.704703854", gender:"entry.143842844", cls:"entry.301826736",
              parent:"entry.1326329807", phone:"entry.1644976485", pickup:"entry.246062298" },
     pickups: ["1.家長接走(下課時，還請家長親自準時接回)","2.走路回家","3.去安親班"],
@@ -149,6 +170,7 @@ function render(){
     <h2><i>＄</i>社團費用</h2>
     <div class="parts">${C.parts.map(p=>`<div class="part"><div><b>${esc(p.name)}</b><div class="note">${esc(p.desc)}${p.warn?`<span style="color:#d11;font-weight:700">${esc(p.warn)}</span>`:""}</div></div><div class="pamt">$${p.amt.toLocaleString()}</div></div>`).join("")}
       <div class="part tot"><b>合計</b><div class="pamt">$${C.fee.toLocaleString()}</div></div></div>
+    ${C.certNote?`<div class="note" style="margin-top:10px">${esc(C.certNote)}</div>`:""}
   </section>`:''}
   <form id="f" class="stack" novalidate>
     <input class="hp" name="website" tabindex="-1" autocomplete="off">
